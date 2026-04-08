@@ -21,7 +21,10 @@ def load_data():
     온라인 리테일 데이터를 로드하고 기본적인 전처리를 수행합니다.
     """
     try:
-        df = pd.read_parquet('online-retail/data/online_retail.parquet')
+        import os
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        file_path = os.path.join(base_dir, 'data', 'online_retail.parquet')
+        df = pd.read_parquet(file_path)
         
         # 1. 수량(Quantity) 및 단가(UnitPrice)가 0 이하인 데이터 필터링
         df = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)]
